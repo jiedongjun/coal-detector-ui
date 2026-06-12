@@ -1,0 +1,73 @@
+<table style="border: 1px solid #cecbcb; width: 100%; height: 180px; border-spacing: inherit;">
+  <tbody>
+  <tr>
+    <th rowspan="6">{{ coalConf.id }}</th>
+    <th>电话</th>
+    <th colspan="2"><input #phone name="phone" dTextInput type="text" [(ngModel)]="coalConf.phone" (change)="complete(phone.value)" (keydown.arrowLeft)="keyLeft('report3', index - 1)" (keydown.arrowRight)="keyRight('up_M', index)" (keydown.arrowUp)="keyUp('note2', index - 1)" (keydown.arrowDown)="keyDown('project', index)"/></th>
+    <th>M</th>
+    <th>A</th>
+    <th>V</th>
+    <th>m</th>
+    <th>S</th>
+    <th>C</th>
+    <th>常规</th>
+    <th>弹筒</th>
+    <th>报告</th>
+  </tr>
+  <tr>
+    <th>项目</th>
+    <th colspan="2"><input name="project" dTextInput type="text" [(ngModel)]="coalConf.project" (change)="complete()" (keydown.arrowLeft)="keyLeft('phone', index)" (keydown.arrowRight)="keyRight('up_M', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('coalType', index)"/></th>
+    <th><input #up_M name="up_M" dTextInput type="text" [(ngModel)]="coalConf.up_M" (change)="completeNumber(up_M.value)" (keydown.arrowLeft)="keyLeft('coalType', index)" (keydown.arrowRight)="keyRight('up_A', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('up_M1', index)"/></th>
+    <th><input #up_A name="up_A" dTextInput type="text" [(ngModel)]="coalConf.up_A" (change)="completeNumber(up_A.value)" (keydown.arrowLeft)="keyLeft('up_M', index)" (keydown.arrowRight)="keyRight('up_V', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('up_A1', index)"/></th>
+    <th><input #up_V name="up_V" dTextInput type="text" [(ngModel)]="coalConf.up_V" (change)="completeNumber(up_V.value)" (keydown.arrowLeft)="keyLeft('up_A', index)" (keydown.arrowRight)="keyRight('low_m', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('up_V1', index)"/></th>
+    <th><input #low_m name="low_m" dTextInput type="text" [(ngModel)]="coalConf.low_m" (change)="completeNumber(low_m.value)" (keydown.arrowLeft)="keyLeft('up_V', index)" (keydown.arrowRight)="keyRight('up_S', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('low_m1', index)"/></th>
+    <th rowspan="2"><input #up_S name="up_S" dTextInput type="text" [(ngModel)]="coalConf.up_S" (change)="completeNumber(up_S.value)" (keydown.arrowLeft)="keyLeft('low_m', index)" (keydown.arrowRight)="keyRight('up_C', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('sc1', index)"/></th>
+    <th rowspan="2"><input #up_C name="up_C" dTextInput type="text" [(ngModel)]="coalConf.up_C" (change)="completeNumber(up_C.value)" (keydown.arrowLeft)="keyLeft('up_S', index)" (keydown.arrowRight)="keyRight('eggCone1', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('sc1', index)"/></th>
+    <th rowspan="2"><d-select [options]="sendOptions" [filterKey]="'label'" [(ngModel)]="sendStatus" (ngModelChange)="complete(sendStatus.value)"></d-select></th>
+    <th rowspan="2"><input #eggCone1 name="eggCone1" dTextInput type="text" [(ngModel)]="coalConf.eggCone1" (change)="completeNumber(eggCone1.value)" (keydown.arrowLeft)="keyLeft('up_C', index)" (keydown.arrowRight)="keyRight('price1', index)" (keydown.arrowUp)="keyUp('phone', index)" (keydown.arrowDown)="keyDown('eggCone3', index)"/></th>
+    <th class="disable-th" rowspan="2">{{ coalConf.report1 | numberRound: 0 }}</th>
+  </tr>
+  <tr>
+    <th>煤种</th>
+    <th colspan="2"><input name="coalType" dTextInput type="text" [(ngModel)]="coalConf.coalType" (change)="complete()" (keydown.arrowLeft)="keyLeft('project', index)" (keydown.arrowRight)="keyRight('up_M1', index)" (keydown.arrowUp)="keyUp('project', index)" (keydown.arrowDown)="keyDown('price1', index)"/></th>
+    <th><input #up_M1 name="up_M1" dTextInput type="text" [(ngModel)]="coalConf.up_M1" (change)="completeNumber(up_M1.value)" (keydown.arrowLeft)="keyLeft('coalType', index)" (keydown.arrowRight)="keyRight('up_A1', index)" (keydown.arrowUp)="keyUp('up_M', index)" (keydown.arrowDown)="keyDown('up_M2', index)"/></th>
+    <th><input #up_A1 name="up_A1" dTextInput type="text" [(ngModel)]="coalConf.up_A1" (change)="completeNumber(up_A1.value)" (keydown.arrowLeft)="keyLeft('up_M1', index)" (keydown.arrowRight)="keyRight('up_V1', index)" (keydown.arrowUp)="keyUp('up_A', index)" (keydown.arrowDown)="keyDown('up_A2', index)"/></th>
+    <th><input #up_V1 name="up_V1" dTextInput type="text" [(ngModel)]="coalConf.up_V1" (change)="completeNumber(up_V1.value)" (keydown.arrowLeft)="keyLeft('up_A1', index)" (keydown.arrowRight)="keyRight('low_m1', index)" (keydown.arrowUp)="keyUp('up_V', index)" (keydown.arrowDown)="keyDown('up_V2', index)"/></th>
+    <th><input #low_m1 name="low_m1" dTextInput type="text" [(ngModel)]="coalConf.low_m1" (change)="completeNumber(low_m1.value)" (keydown.arrowLeft)="keyLeft('up_V1', index)" (keydown.arrowRight)="keyRight('up_S', index)" (keydown.arrowUp)="keyUp('low_m', index)" (keydown.arrowDown)="keyDown('low_m2', index)"/></th>
+  </tr>
+  <tr>
+    <th>时价</th>
+    <th><input #price1 name="price1" dTextInput type="text" [(ngModel)]="coalConf.price1" (change)="completeNumber(price1.value)" (keydown.arrowLeft)="keyLeft('coalType', index)" (keydown.arrowRight)="keyRight('price2', index)" (keydown.arrowUp)="keyUp('coalType', index)" (keydown.arrowDown)="keyDown('note1', index)"/></th>
+    <th><input #price2 name="price2" dTextInput type="text" [(ngModel)]="coalConf.price2" (change)="completeNumber(price2.value)" (keydown.arrowLeft)="keyLeft('price1', index)" (keydown.arrowRight)="keyRight('up_M2', index)" (keydown.arrowUp)="keyUp('coalType', index)" (keydown.arrowDown)="keyDown('note1', index)"/></th>
+    <th><input #up_M2 name="up_M2" dTextInput type="text" [(ngModel)]="coalConf.up_M2" (change)="completeNumber(up_M2.value)" (keydown.arrowLeft)="keyLeft('price2', index)" (keydown.arrowRight)="keyRight('up_A2', index)" (keydown.arrowUp)="keyUp('up_M1', index)" (keydown.arrowDown)="keyDown('up_M3', index)"/></th>
+    <th><input #up_A2 name="up_A2" dTextInput type="text" [(ngModel)]="coalConf.up_A2" (change)="completeNumber(up_A2.value)" (keydown.arrowLeft)="keyLeft('up_M2', index)" (keydown.arrowRight)="keyRight('up_V2', index)" (keydown.arrowUp)="keyUp('up_A1', index)" (keydown.arrowDown)="keyDown('up_A3', index)"/></th>
+    <th><input #up_V2 name="up_V2" dTextInput type="text" [(ngModel)]="coalConf.up_V2" (change)="completeNumber(up_V2.value)" (keydown.arrowLeft)="keyLeft('up_A2', index)" (keydown.arrowRight)="keyRight('low_m2', index)" (keydown.arrowUp)="keyUp('up_V1', index)" (keydown.arrowDown)="keyDown('up_V3', index)"/></th>
+    <th><input #low_m2 name="low_m2" dTextInput type="text" [(ngModel)]="coalConf.low_m2" (change)="completeNumber(low_m2.value)" (keydown.arrowLeft)="keyLeft('up_V2', index)" (keydown.arrowRight)="keyRight('sc1', index)" (keydown.arrowUp)="keyUp('low_m1', index)" (keydown.arrowDown)="keyDown('low_m3', index)"/></th>
+    <th colspan="2"><input #sc1 name="sc1" dTextInput type="text" [(ngModel)]="coalConf.sc1" (change)="completeNumber(sc1.value)" (keydown.arrowLeft)="keyLeft('low_m2', index)" (keydown.arrowRight)="keyRight('report2', index)" (keydown.arrowUp)="keyUp('up_S', index)" (keydown.arrowDown)="keyDown('low_m3', index)"/></th>
+    <th class="disable-th">固定碳</th>
+    <th class="disable-th">{{ coalConf.eggCone2 | numberRound: 2 }}</th>
+    <th><input #report2 dTextInput name="report2" type="text" [(ngModel)]="coalConf.report2" (change)="completeNumber(report2.value)" (keydown.arrowLeft)="keyLeft('sc1', index)" (keydown.arrowRight)="keyRight('note1', index)" (keydown.arrowUp)="keyUp('eggCone1', index)" (keydown.arrowDown)="keyDown('report3', index)"/></th>
+  </tr>
+  <tr>
+    <th rowspan="2">备注</th>
+    <th colspan="2"><input name="note1" dTextInput type="text" [(ngModel)]="coalConf.note1" (change)="complete()" (keydown.arrowLeft)="keyLeft('sc1', index)" (keydown.arrowRight)="keyRight('up_M3', index)" (keydown.arrowUp)="keyUp('price1', index)" (keydown.arrowDown)="keyDown('note2', index)"/></th>
+    <th><input #up_M3 dTextInput name="up_M3" type="text" [(ngModel)]="coalConf.up_M3" (change)="completeNumber(up_M3.value)" (keydown.arrowLeft)="keyLeft('note1', index)" (keydown.arrowRight)="keyRight('up_A3', index)" (keydown.arrowUp)="keyUp('up_M2', index)" (keydown.arrowDown)="keyDown('note2', index)"/></th>
+    <th><input #up_A3 dTextInput name="up_A3" type="text" [(ngModel)]="coalConf.up_A3" (change)="completeNumber(up_A3.value)" (keydown.arrowLeft)="keyLeft('up_M3', index)" (keydown.arrowRight)="keyRight('up_V3', index)" (keydown.arrowUp)="keyUp('up_A2', index)" (keydown.arrowDown)="keyDown('note2', index)"/></th>
+    <th><input #up_V3 dTextInput name="up_V3" type="text" [(ngModel)]="coalConf.up_V3" (change)="completeNumber(up_V3.value)" (keydown.arrowLeft)="keyLeft('up_A3', index)" (keydown.arrowRight)="keyRight('low_m3', index)" (keydown.arrowUp)="keyUp('up_V2', index)" (keydown.arrowDown)="keyDown('note2', index)"/></th>
+    <th><input #low_m3 dTextInput name="low_m3" type="text" [(ngModel)]="coalConf.low_m3" (change)="completeNumber(low_m3.value)" (keydown.arrowLeft)="keyLeft('up_V3', index)" (keydown.arrowRight)="keyRight('eggCone3', index)" (keydown.arrowUp)="keyUp('low_m2', index)" (keydown.arrowDown)="keyDown('note2', index)"/></th>
+    <th colspan="2" class="disable-th">{{ coalConf.sc2 | numberRound: 4 }}</th>
+    <th rowspan="2" class="disable-th">{{ coalConf.soft3 | numberRound: 0 }}</th>
+    <th rowspan="2" ><input #eggCone3 name="eggCone3" dTextInput type="text" [(ngModel)]="coalConf.eggCone3" (change)="completeNumber(eggCone3.value)" (keydown.arrowLeft)="keyLeft('low_m3', index)" (keydown.arrowRight)="keyRight('report3', index)" (keydown.arrowUp)="keyUp('eggCone1', index)" (keydown.arrowDown)="keyDown('phone', index + 1)"/></th>
+    <th rowspan="2"><input #report3 name="report3" dTextInput type="text" [(ngModel)]="coalConf.report3" (change)="completeNumber(report3.value)" (keydown.arrowLeft)="keyLeft('eggCone3', index)" (keydown.arrowRight)="keyRight('', index + 1)" (keydown.arrowUp)="keyUp('report2', index)" (keydown.arrowDown)="keyDown('phone', index + 1)"/></th>
+  </tr>
+  <tr>
+    <th><input name="note2" dTextInput type="text" [(ngModel)]="coalConf.note2" (change)="complete()" (keydown.arrowLeft)="keyLeft('low_m3', index)" (keydown.arrowRight)="keyRight('eggCone3', index)" (keydown.arrowUp)="keyUp('note1', index)" (keydown.arrowDown)="keyDown('phone', index + 1)"/></th>
+    <th><d-select style="width: 100px" [options]="payStatusOptions" [filterKey]="'label'" [(ngModel)]="payStatus" (ngModelChange)="complete(payStatus.value)"></d-select></th>
+    <th class="disable-th">{{ coalConf.up_M4 | numberRound: 1 }}</th>
+    <th class="disable-th">{{ coalConf.up_A4 | numberRound: 2 }}</th>
+    <th class="disable-th">{{ coalConf.up_V4 | numberRound: 2 }}</th>
+    <th class="disable-th">{{ coalConf.low_m4 | numberRound: 2 }}</th>
+    <th class="disable-th" colspan="2">{{ coalConf.sc3 | numberRound: 4 }}</th>
+  </tr>
+  </tbody>
+</table>

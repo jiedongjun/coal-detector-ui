@@ -1,0 +1,270 @@
+<div dLoading [loading]="report==null || report == undefined" [dMovable]="true" [handle]="header" [moveEl]="parent">
+  <div class="modal-header" #header>报告预览</div>
+  <div class="table-body" *ngIf="report">
+    <h4 style="font-size: 35px; text-align: center; margin: 0">{{ setting.reportTile }}</h4>
+    <div style="display: block">
+      <span style="float: right; font-size: small">{{ setting.reportTag }}</span>
+    </div>
+    <table style="border: 1px solid; width: 100%">
+      <tr>
+        <td colspan="3">受检单位</td>
+        <td colspan="11"><input dTextInput type="text" [(ngModel)]="report.phone" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="3">样品名称</td>
+        <td colspan="5"><input dTextInput type="text" [(ngModel)]="report.coalType" (blur)="save()"/></td>
+        <td colspan="4">检测时间</td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.checkDate" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2" rowspan="2" style="font-weight: bold;">监测项目</td>
+        <td rowspan="2">符号</td>
+        <td rowspan="2">单位</td>
+        <td colspan="2">收到基</td>
+        <td colspan="2">空气干燥基</td>
+        <td colspan="2">干基</td>
+        <td colspan="2">干燥无灰基</td>
+        <td colspan="2" rowspan="2">国家标准</td>
+      </tr>
+      <tr>
+        <td colspan="2">ar</td>
+        <td colspan="2">ad</td>
+        <td colspan="2">d</td>
+        <td colspan="2">daf</td>
+      </tr>
+      <tr>
+        <td colspan="2">全水分</td>
+        <td>Mt</td>
+        <td>%</td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.up_M4" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+        <td colspan="2">/</td>
+        <td colspan="2">/</td>
+        <td colspan="2">GB/T 211-2007</td>
+      </tr>
+      <tr>
+        <td colspan="2">空气干燥基水分</td>
+        <td>M</td>
+        <td>%</td>
+        <td colspan="2">/</td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.report2" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+        <td colspan="2">/</td>
+        <td colspan="2" rowspan="5">GB/T 212-2008</td>
+      </tr>
+      <tr>
+        <td colspan="2">灰分</td>
+        <td>A</td>
+        <td>%</td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.up_Aar" (blur)="save()"/></td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.up_A4" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.up_Ad" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+      </tr>
+      <tr>
+        <td colspan="2">挥发分</td>
+        <td>V</td>
+        <td>%</td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.up_Var" (blur)="save()"/></td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.up_V4" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.up_Vd" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.up_Vdaf" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2">焦渣特征</td>
+        <td>CRC</td>
+        <td>(1-8)</td>
+        <td colspan="8"><input dTextInput type="text" [(ngModel)]="report.up_C" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2">固定碳</td>
+        <td>FC</td>
+        <td>%</td>
+        <td colspan="2">/</td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.eggCone2" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.fc_d" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+      </tr>
+      <tr>
+        <td colspan="2">全硫</td>
+        <td>S</td>
+        <td>%</td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.s_ar" (blur)="save()"/></td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.up_S" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.s_d" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+        <td colspan="2">GB/T 214-2007</td>
+      </tr>
+      <tr>
+        <td colspan="2">高位发热量</td>
+        <td>Qgr</td>
+        <td>Kcal/kg</td>
+        <td colspan="2">/</td>
+        <td colspan="2"><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.report1" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.qgr_d" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+        <td colspan="2" rowspan="2">GB/T 213-2008</td>
+      </tr>
+      <tr>
+        <td colspan="2">低位发热量</td>
+        <td>Qnet</td>
+        <td>Kcal/kg</td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.report3" (blur)="save()"/></td>
+        <td colspan="2">/</td>
+        <td colspan="2">/</td>
+        <td colspan="2">/</td>
+      </tr>
+      <tr>
+        <td colspan="2">哈氏可磨指数</td>
+        <td>HGI</td>
+        <td>/</td>
+        <td colspan="8"><input dTextInput type="text" [(ngModel)]="report.hgi" (blur)="save()"/></td>
+        <td colspan="2">GB/T 2565-2014</td>
+      </tr>
+      <tr>
+        <td colspan="2" rowspan="2">灰熔点</td>
+        <td rowspan="2">AFT</td>
+        <td rowspan="2">℃</td>
+        <td colspan="2">DT</td>
+        <td colspan="2">ST</td>
+        <td colspan="2">HT</td>
+        <td colspan="2">FT</td>
+        <td colspan="2" rowspan="7">GB/T 30733-2014</td>
+      </tr>
+      <tr>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.aft_dt" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.aft_st" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.aft_ht" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.aft_ft" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2">氢含量</td>
+        <td>H</td>
+        <td>%</td>
+        <td colspan="8"><input dTextInput type="text" [(ngModel)]="report.up_H" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2">磷含量</td>
+        <td>P</td>
+        <td>%</td>
+        <td colspan="8"><input dTextInput type="text" [(ngModel)]="report.up_P" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2">粘结指数</td>
+        <td>G</td>
+        <td>%</td>
+        <td colspan="8"><input dTextInput type="text" [(ngModel)]="report.up_G" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2" rowspan="2">浮沉实验</td>
+        <td rowspan="2">/</td>
+        <td rowspan="2">%</td>
+        <td colspan="3">煤泥</td>
+        <td colspan="3">精煤</td>
+        <td colspan="2">矸石</td>
+      </tr>
+      <tr>
+        <td colspan="3"><input dTextInput type="text" [(ngModel)]="report.slime" (blur)="save()"/></td>
+        <td colspan="3"><input dTextInput type="text" [(ngModel)]="report.cleanCoal" (blur)="save()"/></td>
+        <td colspan="2"><input dTextInput type="text" [(ngModel)]="report.ganGue" (blur)="save()"/></td>
+      </tr>
+      <tr>
+        <td colspan="2">备注</td>
+        <td colspan="12" style="text-align: left;">
+          1.此报告仅对客户来样负责，加盖检验检测专用章有效，报告涂改无效。<br>
+          2.未经公司允许，不得复制本报告，如对结果有疑义，请在收到报告2天内提出；
+        </td>
+      </tr>
+<!--      <tr>-->
+<!--        <td colspan="2">空气干燥基水分</td>-->
+<!--        <td>Mad</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.report2" (blur)="save()"/></td>-->
+<!--        <td rowspan="10">GB/T 212-2008</td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2"><span class="red-font">收到基灰分</span></td>-->
+<!--        <td>Aar</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_Aar" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">空气干燥基灰分</td>-->
+<!--        <td>Aad</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.up_A4" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2"><span class="red-font">干基灰分</span></td>-->
+<!--        <td>Ad</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_Ad" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2"><span class="red-font">收到基挥发分</span></td>-->
+<!--        <td>Var</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_Var" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">空气干燥基挥发分</td>-->
+<!--        <td>Vad</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.up_V4" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2"><span class="red-font">干基挥发分</span></td>-->
+<!--        <td>Vd</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_Vd" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2"><span class="red-font">干燥无灰基挥发分</span></td>-->
+<!--        <td>Vdaf</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_Vdaf" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">焦渣特征</td>-->
+<!--        <td>Crc</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_C" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">固定碳</td>-->
+<!--        <td>Fc</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.eggCone2" (blur)="save()"/></td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">全硫</td>-->
+<!--        <td>S</td>-->
+<!--        <td>%</td>-->
+<!--        <td><input dTextInput type="text" [(ngModel)]="report.up_S" (blur)="save()"/></td>-->
+<!--        <td>GB/T 214-2007</td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">收到基低位发热量</td>-->
+<!--        <td>Qent,ar</td>-->
+<!--        <td>Kcal/kg</td>-->
+<!--        <td><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.report3" (blur)="save()"/></td>-->
+<!--        <td rowspan="2">GB/T 213-2008</td>-->
+<!--      </tr>-->
+<!--      <tr>-->
+<!--        <td colspan="2">空气干燥基高位发热量</td>-->
+<!--        <td>Qgr,ad</td>-->
+<!--        <td>Kcal/kg</td>-->
+<!--        <td><input style="font-weight: bold;color: red" dTextInput type="text" [(ngModel)]="report.report1" (blur)="save()"/></td>-->
+<!--      </tr>-->
+
+    </table>
+    <span style="text-align: center; font-size: small">此报告仅对客户来样负责，报告盖章生效</span>
+    <span style="margin-top: 5px">检测地址：{{ setting.address }}</span>
+    <span style="margin-top: 5px">公司电话：{{ setting.phone }}</span>
+    <span style="margin-top: 5px">化检员：</span>
+    <div style="display: block">
+      <d-button style="float: right; margin-bottom: 30px" (btnClick)="export()">生成报告</d-button>
+    </div>
+  </div>
+  <i class="icon-close" (click)="close($event)"></i>
+</div>
