@@ -261,7 +261,7 @@
     <span style="text-align: center; font-size: small">此报告仅对客户来样负责，报告盖章生效</span>
     <span style="margin-top: 5px">检测地址：{{ setting.address }}</span>
     <span style="margin-top: 5px">公司电话：{{ setting.phone }}</span>
-    <span style="margin-top: 5px">化检员：</span>
+    <span style="margin-top: 5px">化检员：{{setting.person }}</span>
     <div style="display: block">
       <d-button style="float: right; margin-bottom: 30px" (btnClick)="export()">生成报告</d-button>
     </div>
