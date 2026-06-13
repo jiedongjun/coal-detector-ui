@@ -10,16 +10,6 @@
     />
   </div>
   <div class="search-item">
-    <label>客户电话：</label>
-    <input
-      style="width: 100px"
-      dTextInput
-      type="text"
-      placeholder="请输入手机号"
-      [(ngModel)]="phone"
-    />
-  </div>
-  <div class="search-item">
     <label>付款方式：</label>
     <d-select style="width: 70px" [options]="payStatusOptions" [filterKey]="'label'" [(ngModel)]="payStatus"></d-select>
   </div>
